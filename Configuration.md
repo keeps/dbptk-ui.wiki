@@ -24,4 +24,4 @@ Please refer to the [logback configuration documentation](https://logback.qos.ch
 
 ## ServerMessages<language>.properties
 
-Please read the [translating](#) page.
+Please read the [translating](../Translating) page.
