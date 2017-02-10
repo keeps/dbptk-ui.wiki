@@ -4,9 +4,6 @@ Reading and exploring a preserved database is not an easy task for a human. Taki
 
 The Database Visualization Toolkit exists to make it easier to explore and search information in preserved databases. It is a lightweight web viewer for relational databases, specially if preserved in SIARD 2, that allows a non-tech-savvy person to browse, search and export database contents.
 
-## What Is The Database Visualization Toolkit For?
-
-(work in progress)
 
 ## How Does It Work?
 
