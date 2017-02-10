@@ -21,14 +21,14 @@ The current configuration files are:
 
 Details on how to change each file is present in the following sections.
 
-### config/dbvtk-viewer.properties
+## `config/dbvtk-viewer.properties`
 
 WIP
 
-### config/logback.xml
+## `config/logback.xml`
 
 Please refer to the [logback configuration documentation](https://logback.qos.ch/manual/configuration.html) to configure logging.
 
-### config/i18n/ServerMessages<language>.properties
+## `config/i18n/ServerMessages<language>.properties`
 
 Please read the [translating](Translating) page.
