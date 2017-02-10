@@ -12,3 +12,7 @@ The DBVTK uses [Solr](http://lucene.apache.org/solr/) as a data layer (to store 
 The DBVTK is a web application that provides access to the database information stored in the Solr server.
 
 Using this setup, it is possible for users to remotely access the database contents, and quickly explore and search them.
+
+## DBVTK Configuration Options
+
+Check out the [Configuration](Configuration) page.
