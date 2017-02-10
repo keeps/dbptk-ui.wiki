@@ -15,6 +15,6 @@ Using this setup, it is possible for users to remotely access the database conte
 
 ## Setting it up
 
-Read the quick start information in the [README file](https://github.com/keeps/db-visualization-toolkit/blob/master/README.md).
+Basic setup instructions can be found in the [README file](https://github.com/keeps/db-visualization-toolkit/blob/master/README.md).
 
 Advanced options can be found in the [Configuration](Configuration) page.
