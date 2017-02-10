@@ -13,6 +13,8 @@ The DBVTK is a web application that provides access to the database information 
 
 Using this setup, it is possible for users to remotely access the database contents, and quickly explore and search them.
 
-## DBVTK Configuration Options
+## Setting it up
 
-Check out the [Configuration](Configuration) page.
+Read the quick start information in the [README file](https://github.com/keeps/db-visualization-toolkit/blob/master/README.md).
+
+Advanced options can be found in the [Configuration](Configuration) page.
