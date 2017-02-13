@@ -46,4 +46,38 @@ The user and permission management is done in **RODA**, therefore the following 
 
 #### Authentication
 
-*This information will be available in the future*
+To authenticate using RODA you need to change the following lines:
+
+```
+ui.filter.internal.enabled = true
+ui.filter.internal.server = http://<RODA hostname and port>
+```
+
+#### Authorization
+
+To verify permissions to access a specific database DIP using RODA, you need to change the following lines:
+
+```
+ui.authorization.roda.enabled = true
+
+ui.authorization.roda.query.user.username = admin
+ui.authorization.roda.query.user.password = roda
+```
+
+admin/roda are the credentials that DBVTK should use when asking if the current user has permissions to access a specific DIP. It must be a user that has the permission to check permissions on DIPs.
+
+##### Admins and managers
+
+The following properties should be set to the usernames of users who can:
+
+* access the list of databases (admin)
+* edit or remove saved searches (admin & manager)
+
+```
+ui.authorization.roda.users.admin = admin
+ui.authorization.roda.users.admin = admin2
+ui.authorization.roda.users.manager = manager
+ui.authorization.roda.users.manager = manager2
+```
+
+in this example, users `admin` and `admin2` that can see the list of databases; and `admin`, `admin2`, `manager` and `manager2` can edit and remove saved searches.
