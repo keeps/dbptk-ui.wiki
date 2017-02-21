@@ -2,7 +2,7 @@
 
 This is the directory where all the configuration files related to DBVTK are stored. It can be set via the java property `dbvtk.home` or the environment variable `DBVTK_HOME`.
 
-By default this is `<user home directory>/.dbvtk`.
+By default this is `<user home directory>/.dbvtk`. This directory is created and populated when the server is run for the first time.
 
 When using a non-default home directory, this is the only java property/environment variable that needs to be set, since DBVTK will fetch the remaining settings from the configuration files in this directory.
 
