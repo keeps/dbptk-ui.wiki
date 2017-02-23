@@ -40,7 +40,13 @@ Please read the [translating](Translating) page.
 
 ## `config/dbvtk-viewer.properties`
 
-These properties are used to set up authentication and authorization.
+To setup the solr endpoint to be used by DBVTK, add or change the following line:
+
+```
+solr.url = http://127.0.0.1:8983/solr/
+```
+
+The following properties are used to set up authentication and authorization.
 
 The user and permission management is done in **RODA**, therefore the following instructions assume that RODA is set up and accessible. If you want to integrate the DBVTK and RODA (to support DIP creation for SIARD2 databases) you need to use the [roda-dbptk-plugin](https://github.com/keeps/roda-dbptk-plugin).
 
