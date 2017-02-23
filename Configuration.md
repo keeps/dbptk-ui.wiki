@@ -61,16 +61,11 @@ ui.filter.internal.server = http://<RODA hostname and port>
 
 #### Authorization
 
-To verify permissions to access a specific database DIP using RODA, you need to change the following lines:
+To verify permissions to access a specific database DIP using RODA, you need to change the following line:
 
 ```
 ui.authorization.roda.enabled = true
-
-ui.authorization.roda.query.user.username = admin
-ui.authorization.roda.query.user.password = roda
 ```
-
-admin/roda are the credentials that DBVTK should use when asking if the current user has permissions to access a specific DIP. It must be a user that has the permission to check permissions on DIPs.
 
 ##### Admins and managers
 
