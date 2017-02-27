@@ -20,6 +20,8 @@ The configuration files are:
   * Logging configuration file
 * `config/i18n/ServerMessages<language>.properties`
   * Translations for server side messages
+* `config/theme/*`
+  * Theme customization files
 
 Details on how to change each file is present in the following sections.
 
@@ -30,15 +32,15 @@ Other files present in that directory:
 * `lobs/**`
   * Large Object files from the original database. These need to be here in order for LOB downloading to work
 
-## `config/logback.xml`
+### `config/logback.xml`
 
 Please refer to the [logback configuration documentation](https://logback.qos.ch/manual/configuration.html) to configure logging.
 
-## `config/i18n/ServerMessages<language>.properties`
+### `config/i18n/ServerMessages<language>.properties`
 
 Please read the [translating](Translating) page.
 
-## `config/dbvtk-viewer.properties`
+### `config/dbvtk-viewer.properties`
 
 To setup the solr endpoint to be used by DBVTK, add or change the following line:
 
@@ -82,3 +84,17 @@ ui.authorization.roda.users.manager = manager2
 ```
 
 in this example, users `admin` and `admin2` that can see the list of databases; and `admin`, `admin2`, `manager` and `manager2` can edit and remove saved searches.
+
+### `config/theme/*`
+
+The files in this folder are used to customize the user interface.
+
+The `theme.css` and `theme.js` files are always loaded, and if the rules/behaviour they specify will be applied after the existing defaults (allowing these files to override the defaults).
+
+The `nobranding.css` is a file that is loaded when the parameter `branding=false` is present in the URL.
+
+## Remove branding (header and footer)
+
+This option can be used to embed the viewer in another page (for instance, via iframe) by passing the URL parameter `branding=false`, e.g. `http://dbviewer-address/?branding=false#database`.
+
+The "nobranding" rules can be customised by changing the `nobranding.css` file.
