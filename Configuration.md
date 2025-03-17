@@ -85,6 +85,92 @@ ui.authorization.roda.users.manager = manager2
 
 in this example, users `admin` and `admin2` that can see the list of databases; and `admin`, `admin2`, `manager` and `manager2` can edit and remove saved searches.
 
+#### Authorization Groups
+
+The configuration follows a structured format where each authorization group is defined with specific attributes. The system determines a user’s group membership by evaluating a session attribute against a predefined value using an operator.
+
+#### Parameters
+- `label`: The name displayed in the user interface.
+- `attributeName`: The session attribute used for comparison.
+- `attributeOperator`: The operator used for permission validation (currently, only `EQUAL` is supported).
+- `attributeValue`: The expected value required for group membership validation.
+
+##### Configuration File
+This configuration must be added to the `dbvtk-viewer.properties` file.
+
+###### Example Configuration
+The following example defines an authorization group named `Users`. This configuration checks whether the logged-in user's session attribute `memberOf` is equal to `users`:
+
+```properties
+lists.collections.authorization.groups[]=users
+lists.collections.authorization.groups[].users.label=Users
+lists.collections.authorization.groups[].users.attributeName=memberOf
+lists.collections.authorization.groups[].users.attributeOperator=EQUAL
+lists.collections.authorization.groups[].users.attributeValue=users
+```
+
+###### User Membership Example
+User group membership is defined in the `attribute-repository.json` file within the CAS configuration. Below is the default state of this file on dbptke-enterprise (using CAS file):
+
+```json
+{
+  "admin": {
+    "fullname": ["Administrator"],
+    "email": ["admin@test.org"],
+    "memberOf": ["administrators", "users"]
+  },
+  "user": {
+    "fullname": ["user"],
+    "email": ["user@test.org"],
+    "memberOf": ["users"]
+  }
+}
+```
+
+###### How Membership Works
+- The user `user` has the `memberOf` attribute set to `users`.
+- Since the `Users` authorization group defined above checks `memberOf` for the value `users`, this user is automatically included in the `Users` group.
+- If permissions for the `Users` group are assigned to a database, all users in this group will have access to it but only after browsing.
+- Group permissions can be managed through the *Permissions* panel of a database in the admin interface.
+
+Note that attributeName is configurable. If you, for example, want the attributeName to be `role` instead of `memberOf`
+just change it its value on the property `user.attribute.roles[]`: 
+```properties
+user.attribute.roles[]=role
+```
+You can have multiple attributes.
+If you did such change note that the `attribute-repository.json` would have to be updated to:
+```json
+{
+  "admin": {
+    "fullname": ["Administrator"],
+    "email": ["admin@test.org"],
+    "role": ["administrators", "users"]
+  },
+  "user": {
+    "fullname": ["user"],
+    "email": ["user@test.org"],
+    "role": ["users"]
+  }
+}
+```
+
+###### Assigning Default Access to Groups
+To grant all users in a specific authorization group default access to all databases, add the following configuration:
+
+```properties
+collections.authorizations.default.roles[]=<group_attributeValue>
+```
+
+For example, to allow the `Users` group defined above to access all inserted databases by default, use:
+
+```properties
+collections.authorizations.default.roles[]=users
+```
+
+Any user belonging to the specified group will automatically gain access to all databases ingested. However, note that users can only view databases after they have been indexed.
+
+
 ### `config/theme/*`
 
 The files in this folder are used to customize the user interface.
